@@ -1,0 +1,110 @@
+==============================================================
+DATASET INFORMATION
+Project : ZameenLens : A Comparative Analysis of Machine Learning Models for Location-Aware Property Price Prediction in Pakistan
+Students: Sulman Shafiq (SAP ID: 70150703); [Moiz Ur Rehman Umer] (SAP ID: [70146947])
+==============================================================
+
+1. DATASET OVERVIEW
+--------------------------------------------------------------
+File Name        : zameenLens.csv
+Dataset Name     : Zameen.com Pakistan Property Listings (2018-2019)
+Source           : Kaggle, "Pakistan House Price dataset" (Zameen.com listings
+                   collected by the dataset author; not scraped by us)
+Kaggle Link      : [https://www.kaggle.com/datasets/jillanisofttech/pakistan-house-price-dataset]
+Licence          : [Not specified on the Kaggle dataset page]
+Access Date      : [20-Nov-2026]
+Not affiliated   : This project is not affiliated with Zameen.com.
+File Format      : CSV (comma separated)
+File Size        : approx. 47.2 MB
+Total Records    : 168,446 rows
+Total Columns    : 20
+Duplicate Rows   : 0 (no fully identical rows in the raw file)
+Listing Period   : 05-Aug-2018 to 18-Jul-2019 (column: date_added)
+Cities Covered   : Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad
+Target Variable  : price (property price in PKR)
+Problem Type     : Supervised Learning - Regression
+Rows after clean : 69,495 (For Sale only, after cleaning and duplicate rule)
+
+2. COLUMN DESCRIPTION
+--------------------------------------------------------------
+No. | Column         | Type    | Description
+----|----------------|---------|-----------------------------------------
+ 1  | property_id    | int     | Unique ID of each property listing
+ 2  | location_id    | int     | Numeric ID of the location/society
+ 3  | page_url       | text    | Zameen.com URL of the listing
+ 4  | property_type  | text    | Type of property (7 categories)
+ 5  | price          | int     | Price of the property in PKR (TARGET)
+ 6  | location       | text    | Area / society / sector name
+ 7  | city           | text    | City of the property (5 cities)
+ 8  | province_name  | text    | Province (Punjab, Sindh, Islamabad Capital)
+ 9  | latitude       | float   | Latitude coordinate of the property
+10  | longitude      | float   | Longitude coordinate of the property
+11  | baths          | int     | Number of bathrooms
+12  | area           | text    | Area as listed on site (e.g. "5.6 Marla")
+13  | purpose        | text    | For Sale or For Rent
+14  | bedrooms       | int     | Number of bedrooms
+15  | date_added     | text    | Date listing was added (MM-DD-YYYY)
+16  | agency         | text    | Name of the listing agency
+17  | agent          | text    | Name of the listing agent
+18  | Area Type      | text    | Unit of area: Marla or Kanal
+19  | Area Size      | float   | Numeric size of the area (in Area Type unit)
+20  | Area Category  | text    | Area size bucket (e.g. 0-5 Marla, 1-5 Kanal)
+
+3. CATEGORICAL VALUES
+--------------------------------------------------------------
+property_type : House (105,468), Flat (38,238), Upper Portion (13,774),
+                Lower Portion (9,229), Room (685), Farm House (657),
+                Penthouse (395)
+city          : Karachi (60,484), Lahore (41,427), Islamabad (37,426),
+                Rawalpindi (20,976), Faisalabad (8,133)
+province_name : Punjab (70,536), Sindh (60,484), Islamabad Capital (37,426)
+purpose       : For Sale (120,655), For Rent (47,791)
+Area Type     : Marla (137,769), Kanal (30,677)
+Unique locations : 1,509 location names (4,198 unique location_id values)
+
+4. DATA QUALITY SUMMARY (Raw Data)
+--------------------------------------------------------------
+Missing Values:
+  - agency : 44,071 missing values
+  - agent  : 44,072 missing values
+  - All other columns have no missing values.
+
+Suspicious / Needs Cleaning:
+  - price = 0                : 3 rows
+  - Area Size = 0            : 12 rows
+  - baths = 0                : 42,382 rows (many are plots/rooms or unfilled)
+  - bedrooms = 0             : 22,704 rows (many are plots/rooms or unfilled)
+  - Outliers exist in price (max 2,000,000,000), baths (max 403),
+    bedrooms (max 68) and Area Size (max 800)
+  - Latitude/longitude have a few values outside Pakistan's range
+    (e.g. latitude max 73.18). These were not removed in our cleaning.
+  - "For Sale" and "For Rent" prices are on very different scales
+    (median sale price = 13,500,000 vs median rent = 45,000 PKR), so
+    they should be handled separately or filtered by purpose.
+
+5. BASIC STATISTICS (Raw Data)
+--------------------------------------------------------------
+price     : mean = 17,765,760 | median = 8,500,000 | min = 0 | max = 2,000,000,000
+baths     : mean = 2.87 | median = 3 | max = 403
+bedrooms  : mean = 3.18 | median = 3 | max = 68
+Area Size : mean = 5.89 | median = 5 | max = 800
+
+6. USE IN THIS PROJECT
+--------------------------------------------------------------
+- Task : Predict property price from features such as city, location,
+         property type, area size, bedrooms, baths and coordinates.
+- Not used as model inputs: property_id, location_id, page_url, area (text),
+  purpose (used only to keep For Sale), agent, Area Category (original size
+  bucket column), date_added (converted to month_added).
+- Set A uses original features: area_sqft (from Area Size and Area Type),
+  bedrooms, baths, latitude, longitude, month_added, property_type, city,
+  province_name, location.
+- Set B adds five engineered features: density_1km, micro_market,
+  area_category (location type: society / planned_sector / commercial /
+  other; NOT the same as the original "Area Category" column),
+  has_agency and agency_listings (both built from the agency column).
+- Rows with missing agency are kept; has_agency = 0 for them.
+- Pre-processing (cleaning, outlier handling, encoding, scaling) is
+  documented in the notebook (ML_Project.ipynb) and report.
+
+==============================================================
