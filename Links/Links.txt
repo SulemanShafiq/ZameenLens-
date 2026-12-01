@@ -1,0 +1,9 @@
+
+1. Dataset source (Kaggle):
+https://www.kaggle.com/datasets/jillanisofttech/pakistan-house-price-dataset
+
+2. Presentation / video (Google Drive):
+[https://drive.google.com/file/d/1e4Y9k8HqIpGc17x5gPJ_qqWfEKjj1dva/view?usp=sharing]
+
+3. GitHub repository:
+https://github.com/SulemanShafiq/ZameenLens-
